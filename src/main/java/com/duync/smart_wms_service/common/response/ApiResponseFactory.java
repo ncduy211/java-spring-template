@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ApiResponseFactory {
 
-    public <T> ApiResponse<T> of(HttpStatus status, T data, String message) {
+    private <T> ApiResponse<T> of(HttpStatus status, T data, String message) {
         return ApiResponse.<T>builder()
                 .transactionTime(LocalDateTime.now())
                 .code(status.name())
