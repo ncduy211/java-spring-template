@@ -1,0 +1,30 @@
+package com.duync.smart_wms_service.common.constant;
+
+import java.time.format.DateTimeFormatter;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
+// Các hằng số kỹ thuật dùng chung toàn hệ thống (tách riêng khỏi CommonMessage)
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class CommonConst {
+
+    // Audit & Xóa mềm (khớp BaseEntity)
+    public static final int NOT_DELETED = 0;
+    public static final int DELETED = 1;
+    public static final String SYSTEM_USER = "system";
+    public static final String ANONYMOUS_USER = "anonymous";
+
+    // Trace & Định dạng thời gian
+    public static final String TRACE_ID_KEY = "traceId";
+    public static final String TIMEZONE = "Asia/Ho_Chi_Minh";
+    public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    public static final DateTimeFormatter FILE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
+
+    // Keycloak JWT Claims & Tiền tố phân quyền
+    public static final String CLAIM_PREFERRED_USERNAME = "preferred_username";
+    public static final String CLAIM_EMAIL = "email";
+    public static final String CLAIM_NAME = "name";
+    public static final String ROLE_PREFIX = "ROLE_";
+    public static final String PERMISSION_DELIMITER = ":";
+}
