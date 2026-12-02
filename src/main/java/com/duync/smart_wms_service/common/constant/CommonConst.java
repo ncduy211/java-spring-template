@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 // Các hằng số kỹ thuật dùng chung toàn hệ thống (tách riêng khỏi CommonMessage)
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CommonConst {
+    // Tên file mặc định nếu tên file trống
+    public static final String DEFAULT_FILE_NAME = "file_";
 
     // Audit & Xóa mềm (khớp BaseEntity)
     public static final int NOT_DELETED = 0;
