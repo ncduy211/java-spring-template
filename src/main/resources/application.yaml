@@ -63,3 +63,7 @@ app:
     realm: ${KEYCLOAK_REALM:smart-wms}
     admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:smart-wms-admin}
     admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%X{traceId:--}][%X{username:--}] %cyan(%-40.40logger{39}) : %msg%n"

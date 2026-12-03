@@ -1,6 +1,7 @@
 package com.duync.smart_wms_service.common.constant;
 
 import java.time.format.DateTimeFormatter;
+import java.util.regex.Pattern;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -19,6 +20,9 @@ public final class CommonConst {
 
     // Trace & Định dạng thời gian
     public static final String TRACE_ID_KEY = "traceId";
+    public static final String MDC_USERNAME_KEY = "username";
+    public static final String HEADER_REQUEST_ID = "X-Request-Id";
+    public static final Pattern REQUEST_ID_PATTERN = Pattern.compile("^[A-Za-z0-9-]{1,64}$");
     public static final String TIMEZONE = "Asia/Ho_Chi_Minh";
     public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
     public static final DateTimeFormatter FILE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
