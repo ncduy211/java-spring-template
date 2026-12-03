@@ -27,6 +27,6 @@ public enum WmsModule {
 
     // Gói Java gốc của phân hệ
     public String getBasePackage() {
-        return "com.duync.wms." + packageName;
+        return "com.duync.smart_wms_service." + packageName;
     }
 }
