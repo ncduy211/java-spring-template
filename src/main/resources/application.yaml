@@ -33,6 +33,12 @@ spring:
     caffeine:
       spec: maximumSize=1000,expireAfterWrite=10m
 
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Ho_Chi_Minh
+    deserialization:
+      fail-on-unknown-properties: false
+
   security:
     oauth2:
       resourceserver:
