@@ -1,13 +1,13 @@
 spring:
   application:
-    name: smart-wms-service
+    name: ${APP_NAME:java-spring-template}
 
   threads:
     virtual:
       enabled: true
 
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_wms?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/app_db?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -43,7 +43,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/smart-wms/protocol/openid-connect/certs}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/app-realm/protocol/openid-connect/certs}
 
 server:
   port: ${SERVER_PORT:8080}
@@ -60,8 +60,8 @@ app:
 
   keycloak:
     server-url: ${KEYCLOAK_SERVER_URL:http://localhost:8180}
-    realm: ${KEYCLOAK_REALM:smart-wms}
-    admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:smart-wms-admin}
+    realm: ${KEYCLOAK_REALM:app-realm}
+    admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:app-admin}
     admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:}
 
 logging:
