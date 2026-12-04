@@ -16,6 +16,9 @@ public final class CommonMessage {
     public static final String TYPE_MISMATCH = "Giá trị không đúng kiểu dữ liệu";
     public static final String UNAUTHORIZED = "Chưa xác thực hoặc phiên đăng nhập đã hết hạn";
     public static final String FORBIDDEN = "Bạn không có quyền thực hiện chức năng này";
+    public static final String ACCOUNT_LOCKED = "Tài khoản của bạn đã bị khóa";
+    public static final String ACCOUNT_DISABLED = "Tài khoản chưa được kích hoạt hoặc ngừng hoạt động";
+    public static final String ACCOUNT_BLOCKED = "Tài khoản đã bị khóa hoặc ngừng hoạt động";
     public static final String NOT_FOUND = "Không tìm thấy dữ liệu";
     public static final String PATH_NOT_FOUND = "Không tìm thấy đường dẫn yêu cầu";
     public static final String METHOD_NOT_ALLOWED = "Phương thức HTTP không được hỗ trợ";
