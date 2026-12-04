@@ -33,4 +33,5 @@ public final class CommonConst {
     public static final String CLAIM_NAME = "name";
     public static final String ROLE_PREFIX = "ROLE_";
     public static final String PERMISSION_DELIMITER = ":";
+    public static final String ROLE_ADMIN = "ADMIN";
 }

@@ -5,6 +5,9 @@ import java.io.IOException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AccountStatusException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
@@ -28,10 +31,20 @@ public class RestSecurityExceptionHandler implements AuthenticationEntryPoint, A
     private final ApiResponseFactory responseFactory;
     private final ObjectMapper objectMapper;
 
-    // 401 - thiếu / sai / hết hạn token (chưa xác thực được)
+    // 401 - thiếu / sai / hết hạn token; riêng tài khoản bị khóa/vô hiệu hóa trả 403
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
             AuthenticationException authException) throws IOException {
+        if (authException instanceof AccountStatusException) {
+            String message = switch (authException) {
+                case LockedException ignored -> CommonMessage.ACCOUNT_LOCKED;
+                case DisabledException ignored -> CommonMessage.ACCOUNT_DISABLED;
+                default -> CommonMessage.ACCOUNT_BLOCKED;
+            };
+            log.warn("Account blocked: {} - {}", request.getRequestURI(), authException.getMessage());
+            write(response, HttpStatus.FORBIDDEN, message);
+            return;
+        }
         log.warn("Unauthorized: {} - {}", request.getRequestURI(), authException.getMessage());
         write(response, HttpStatus.UNAUTHORIZED, CommonMessage.UNAUTHORIZED);
     }

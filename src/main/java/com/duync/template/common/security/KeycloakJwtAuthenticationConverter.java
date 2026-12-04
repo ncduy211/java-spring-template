@@ -29,7 +29,8 @@ public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, Abstra
         Collection<GrantedAuthority> authorities = new ArrayList<>();
 
         String sub = jwt.getSubject();
-        Set<String> roles = this.userAccessLoader.getRolesByKeycloakId(sub);
+        String preferredUsername = jwt.getClaimAsString(CommonConst.CLAIM_PREFERRED_USERNAME);
+        Set<String> roles = this.userAccessLoader.getRolesByKeycloakId(sub, preferredUsername);
 
         roles.forEach(role -> authorities.add(new SimpleGrantedAuthority(CommonConst.ROLE_PREFIX + role)));
         this.permissionResolver.permissionsOf(roles)
