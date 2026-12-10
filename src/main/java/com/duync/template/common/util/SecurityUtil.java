@@ -9,9 +9,13 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.duync.template.common.constant.CommonConst;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
@@ -82,6 +86,15 @@ public class SecurityUtil {
         }
 
         return CommonConst.ANONYMOUS_USER;
+    }
+
+    // Lấy thông tin Lấy HttpServletRequest hiện tại từ RequestContextHolder
+    public Optional<HttpServletRequest> getHttpRequest() {
+        RequestAttributes requestAttribute = RequestContextHolder.getRequestAttributes();
+        if (requestAttribute instanceof ServletRequestAttributes servletAttributes) {
+            return Optional.of(servletAttributes.getRequest());
+        }
+        return Optional.empty();
     }
 
     // Kiểm tra nhanh currentUser có role này không

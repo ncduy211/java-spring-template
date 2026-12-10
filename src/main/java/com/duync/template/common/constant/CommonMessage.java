@@ -34,4 +34,5 @@ public final class CommonMessage {
 
     // Lỗi hệ thống (5xx)
     public static final String INTERNAL_ERROR = "Lỗi hệ thống, vui lòng thử lại sau";
+    public static final String SHA256_ALGORITHM_NOT_FOUND = "Không tìm thấy thuật toán SHA-256";
 }
