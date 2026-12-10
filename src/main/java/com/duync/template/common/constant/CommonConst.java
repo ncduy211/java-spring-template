@@ -31,7 +31,13 @@ public final class CommonConst {
     public static final String CLAIM_PREFERRED_USERNAME = "preferred_username";
     public static final String CLAIM_EMAIL = "email";
     public static final String CLAIM_NAME = "name";
+    public static final String CLAIM_CLIENT_ID = "azp";
     public static final String ROLE_PREFIX = "ROLE_";
     public static final String PERMISSION_DELIMITER = ":";
     public static final String ROLE_ADMIN = "ADMIN";
+
+    // Idempotency & Mã hóa
+    public static final String HEADER_IDEMPOTENCY_KEY = "Idempotency-Key";
+    public static final int IDEMPOTENCY_KEY_MAX_LENGTH = 100;
+    public static final String HASH_ALGORITHM_SHA256 = "SHA-256";
 }

@@ -1,0 +1,37 @@
+package com.duync.template.common.repository;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import com.duync.template.common.constant.enums.IdempotencyStatus;
+import com.duync.template.common.entity.IdempotencyKey;
+
+public interface IdempotencyKeyRepository extends JpaRepository<IdempotencyKey, Long> {
+
+    Optional<IdempotencyKey> findByActorAndHttpMethodAndRequestPathAndIdempotencyKey(
+            String actor, String httpMethod, String requestPath, String idempotencyKey);
+
+    // Job chạy nền xóa những bản ghi hết hạn
+    @Modifying
+    @Query("""
+                DELETE FROM IdempotencyKey i
+                WHERE i.expiresAt < :now
+            """)
+    int deleteRecordExpired(@Param("now") LocalDateTime now);
+
+    // Tách riêng Transaction của nghiệp vụ và idempotency
+    // Xóa thủ công khi nghiệp vụ lỗi
+    // Dùng JDQL + @Modifying để JPA đỡ phải chạy 2 câu SQL (SELECT và DELETE)
+    @Modifying
+    @Query("""
+                DELETE FROM IdempotencyKey i
+                WHERE i.id = :id AND
+                      i.status = :status
+            """)
+    void deleteByIdAndStatus(@Param("id") Long id, @Param("status") IdempotencyStatus status);
+}

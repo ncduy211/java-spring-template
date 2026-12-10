@@ -1,9 +1,15 @@
 package com.duync.template.common.util;
 
+import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.time.LocalDateTime;
+import java.util.HexFormat;
+
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 import com.duync.template.common.constant.CommonConst;
+import com.duync.template.common.constant.CommonMessage;
 
 import lombok.experimental.UtilityClass;
 
@@ -81,6 +87,26 @@ public class StringUtil {
                 .replaceAll("_+", "_");
 
         return name + "_" + now + ext;
+    }
+
+    // Hash chuỗi String bất kỳ(thường dùng cho JSON) thành chuỗi mã 64 ký tự
+    public String tosha256(String input) {
+        if (input == null) {
+            return null;
+        }
+
+        try {
+            // Đổi String thành byte vì hàm băm của java chỉ nhận byte
+            byte[] byteInput = input.getBytes(StandardCharsets.UTF_8);
+            // Băm thành mảng 32 byte thô
+            MessageDigest digest = MessageDigest.getInstance(CommonConst.HASH_ALGORITHM_SHA256);
+            byte[] hashInput = digest.digest(byteInput);
+
+            // Đổi mảng 32 byte thành chuỗi 64 ký tự
+            return HexFormat.of().formatHex(hashInput);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(CommonMessage.SHA256_ALGORITHM_NOT_FOUND, e);
+        }
     }
 
     // Kiểm tra các ký tự không nhìn thấy được

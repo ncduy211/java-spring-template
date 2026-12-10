@@ -9,9 +9,13 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.duync.template.common.constant.CommonConst;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
@@ -54,6 +58,43 @@ public class SecurityUtil {
     // Lấy keycloakId của user đang đăng nhập
     public Optional<String> getKeycloakId() {
         return getJwt().map(jwt -> jwt.getSubject());
+    }
+
+    // Lấy actor của request trong jwt
+    public String getActor() {
+        Optional<Jwt> jwt = getJwt();
+        if (jwt.isEmpty()) {
+            return CommonConst.ANONYMOUS_USER;
+        }
+
+        // Trả username của người gửi request
+        String username = jwt.get().getClaimAsString(CommonConst.CLAIM_PREFERRED_USERNAME);
+        if (username != null && !username.isBlank()) {
+            return username;
+        }
+
+        // Trả về keycloak id nếu username trống
+        String keycloakId = jwt.get().getSubject();
+        if (keycloakId != null && !keycloakId.isBlank()) {
+            return keycloakId;
+        }
+
+        // Trả về client id nếu cả keycloak id cũng trống
+        String clientId = jwt.get().getClaimAsString(CommonConst.CLAIM_CLIENT_ID);
+        if (clientId != null && !clientId.isBlank()) {
+            return clientId;
+        }
+
+        return CommonConst.ANONYMOUS_USER;
+    }
+
+    // Lấy thông tin Lấy HttpServletRequest hiện tại từ RequestContextHolder
+    public Optional<HttpServletRequest> getHttpRequest() {
+        RequestAttributes requestAttribute = RequestContextHolder.getRequestAttributes();
+        if (requestAttribute instanceof ServletRequestAttributes servletAttributes) {
+            return Optional.of(servletAttributes.getRequest());
+        }
+        return Optional.empty();
     }
 
     // Kiểm tra nhanh currentUser có role này không
