@@ -73,37 +73,8 @@ public class IdempotencyServiceImpl implements IdempotencyService {
                                 () -> new BusinessException(HttpStatus.CONFLICT,
                                         CommonMessage.IDEMPOTENCY_IN_PROGRESS));
 
-                // Hết hạn tồn tại của key rồi nhưng job chưa kịp dọn
-                if (existing.getExpiresAt().isBefore(now)) {
-                    return saveProcessing(existing, safeActor, httpMethod, requestPath, idempotencyKey, requestHash,
-                            lockSeconds, ttlSeconds, now);
-                }
-
-                // Lỡ fe tạo trùng key cho 1 API này mà khác payload thì vẫn ném lỗi
-                // Nếu fe code chuẩn thì gần như không bao giờ bị trùng key khi khác payload
-                // Ném lỗi để tránh dùng tool như postman không đổi key mà spam request
-                if (!existing.getRequestHash().equals(requestHash)) {
-                    throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT,
-                            CommonMessage.IDEMPOTENCY_PAYLOAD_MISMATCH);
-                }
-
-                if (existing.getStatus() == IdempotencyStatus.PROCESSING) {
-                    // Trạng thái đang xử lý mà thời gian lock vẫn còn -> đang có request chạy thật
-                    if (existing.getLockedUntil().isAfter(now)) {
-                        throw new BusinessException(HttpStatus.CONFLICT, CommonMessage.IDEMPOTENCY_IN_PROGRESS);
-                    } else {
-                        // Trạng thái đang xử lý mà hết thòi gian khóa rồi -> request trước chết giữa chừng
-                        // -> Không chạy được vào hàm markCompleted hoặc hàm deleteErrorRecord
-                        // -> Cho phép qua
-                        return saveProcessing(existing, safeActor, httpMethod, requestPath, idempotencyKey, requestHash,
-                                lockSeconds, ttlSeconds, now);
-                    }
-                } else {
-                    // Trạng thái đã hoàn thành thì trả về response với status cũ để fe biết requets không bị lỗi
-                    int httpStatus = existing.getHttpStatus() != null ? existing.getHttpStatus()
-                            : HttpStatus.OK.value();
-                    return IdempotencyAcquireDto.replay(httpStatus, existing.getResponseBody());
-                }
+                return handleExisting(existing, safeActor, httpMethod, requestPath,
+                        idempotencyKey, requestHash, lockSeconds, ttlSeconds, now);
             });
         }
     }
@@ -147,6 +118,7 @@ public class IdempotencyServiceImpl implements IdempotencyService {
         }
     }
 
+    // Method mapper sang DTO
     private IdempotencyAcquireDto saveProcessing(
             IdempotencyKey entity,
             String actor,
@@ -170,5 +142,50 @@ public class IdempotencyServiceImpl implements IdempotencyService {
 
         IdempotencyKey saved = idempotencyRepository.saveAndFlush(entity);
         return IdempotencyAcquireDto.acquired(saved.getId());
+    }
+
+    // Xử lý khi tìm thấy key bị trùng
+    private IdempotencyAcquireDto handleExisting(
+            IdempotencyKey existing,
+            String safeActor,
+            String httpMethod,
+            String requestPath,
+            String idempotencyKey,
+            String requestHash,
+            int lockSeconds,
+            int ttlSeconds,
+            LocalDateTime now) {
+
+        // Hết hạn tồn tại của key rồi nhưng job chưa kịp dọn
+        if (existing.getExpiresAt().isBefore(now)) {
+            return saveProcessing(existing, safeActor, httpMethod, requestPath, idempotencyKey, requestHash,
+                    lockSeconds, ttlSeconds, now);
+        }
+
+        // Lỡ fe tạo trùng key cho 1 API này mà khác payload thì vẫn ném lỗi
+        // Nếu fe code chuẩn thì gần như không bao giờ bị trùng key khi khác payload
+        // Ném lỗi để tránh dùng tool như postman không đổi key mà spam request
+        if (!existing.getRequestHash().equals(requestHash)) {
+            throw new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT,
+                    CommonMessage.IDEMPOTENCY_PAYLOAD_MISMATCH);
+        }
+
+        if (existing.getStatus() == IdempotencyStatus.PROCESSING) {
+            // Trạng thái đang xử lý mà thời gian lock vẫn còn -> đang có request chạy thật
+            if (existing.getLockedUntil().isAfter(now)) {
+                throw new BusinessException(HttpStatus.CONFLICT, CommonMessage.IDEMPOTENCY_IN_PROGRESS);
+            }
+
+            // Trạng thái đang xử lý mà hết thòi gian lock rồi -> request trước chết giữa chừng
+            // -> Không chạy được vào hàm markCompleted hoặc hàm deleteErrorRecord để commit hoặc xóa
+            // -> Cho phép qua
+            return saveProcessing(existing, safeActor, httpMethod, requestPath, idempotencyKey, requestHash,
+                    lockSeconds, ttlSeconds, now);
+        }
+
+        // Trạng thái đã hoàn thành thì trả về response với status cũ để fe biết request không bị lỗi
+        int httpStatus = existing.getHttpStatus() != null ? existing.getHttpStatus()
+                : HttpStatus.OK.value();
+        return IdempotencyAcquireDto.replay(httpStatus, existing.getResponseBody());
     }
 }
