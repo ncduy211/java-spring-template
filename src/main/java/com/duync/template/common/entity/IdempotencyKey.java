@@ -7,9 +7,13 @@ import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import com.duync.template.common.constant.enums.IdempotencyStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -62,8 +66,9 @@ public class IdempotencyKey {
     @Column(name = "request_hash", nullable = false, length = 64)
     String requestHash;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    String status;
+    IdempotencyStatus status;
 
     @Column(name = "http_status")
     Integer httpStatus;

@@ -38,7 +38,5 @@ public final class CommonConst {
 
     // Idempotency
     public static final String HEADER_IDEMPOTENCY_KEY = "Idempotency-Key";
-    public static final String IDEMPOTENCY_IN_PROGRESS = "IN_PROGRESS";
-    public static final String IDEMPOTENCY_COMPLETED = "COMPLETED";
     public static final int IDEMPOTENCY_KEY_MAX_LENGTH = 100;
 }
