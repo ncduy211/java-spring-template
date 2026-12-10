@@ -27,6 +27,10 @@ public final class CommonMessage {
     public static final String CONFLICT = "Dữ liệu đã tồn tại hoặc đang xung đột";
     public static final String DATA_INTEGRITY_VIOLATION = "Dữ liệu bị trùng lặp hoặc đang được sử dụng";
     public static final String CONCURRENT_MODIFICATION = "Dữ liệu vừa được người khác cập nhật, vui lòng tải lại";
+    public static final String IDEMPOTENCY_KEY_REQUIRED = "Thiếu header Idempotency-Key";
+    public static final String IDEMPOTENCY_KEY_TOO_LONG = "Header Idempotency-Key vượt quá 100 ký tự";
+    public static final String IDEMPOTENCY_IN_PROGRESS = "Yêu cầu đang được xử lý, vui lòng không thao tác lặp lại";
+    public static final String IDEMPOTENCY_PAYLOAD_MISMATCH = "Idempotency-Key đã được sử dụng cho dữ liệu khác";
 
     // Lỗi hệ thống (5xx)
     public static final String INTERNAL_ERROR = "Lỗi hệ thống, vui lòng thử lại sau";

@@ -13,7 +13,6 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
@@ -33,8 +32,7 @@ import lombok.experimental.FieldDefaults;
         name = "sys_idempotency_keys",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_idempotency_scope",
-                columnNames = { "actor", "http_method", "request_path", "idempotency_key" }),
-        indexes = @Index(name = "idx_idempotency_expires", columnList = "expires_at"))
+                columnNames = { "actor", "http_method", "request_path", "idempotency_key" }))
 @EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
