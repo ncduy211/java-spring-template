@@ -1,4 +1,4 @@
-package com.duync.template.common.aop;
+package com.duync.template.common.aop.idempotency;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

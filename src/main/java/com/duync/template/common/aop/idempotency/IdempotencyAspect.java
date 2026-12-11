@@ -1,4 +1,4 @@
-package com.duync.template.common.aop;
+package com.duync.template.common.aop.idempotency;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,6 +10,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.BindingResult;
@@ -35,6 +36,7 @@ import tools.jackson.databind.ObjectMapper;
 // Tạo proxy để chặn những method có gắn @Idempotent
 // Không gắn @Transaction ở đây vì đã có service tự quản lý thao tác với db
 @Slf4j
+@Order(2)
 @Aspect
 @Component
 @RequiredArgsConstructor
