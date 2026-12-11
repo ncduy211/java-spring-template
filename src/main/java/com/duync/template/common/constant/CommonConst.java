@@ -1,6 +1,7 @@
 package com.duync.template.common.constant;
 
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import lombok.AccessLevel;
@@ -40,4 +41,8 @@ public final class CommonConst {
     public static final String HEADER_IDEMPOTENCY_KEY = "Idempotency-Key";
     public static final int IDEMPOTENCY_KEY_MAX_LENGTH = 100;
     public static final String HASH_ALGORITHM_SHA256 = "SHA-256";
+
+    // Log Execution
+    public static final String LOG_SENSITIVE_MASK = "***";
+    public static final List<String> LOG_SENSITIVE_KEYS = List.of("password", "secret", "token", "credential");
 }

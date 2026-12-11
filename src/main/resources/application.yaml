@@ -58,6 +58,9 @@ app:
   admin:
     refresh-ms: ${APP_ADMIN_REFRESH_MS:300000}
 
+  log:
+    max-payload-length: ${APP_LOG_MAX_PAYLOAD_LENGTH:1000}
+
   keycloak:
     server-url: ${KEYCLOAK_SERVER_URL:http://localhost:8180}
     realm: ${KEYCLOAK_REALM:app-realm}
