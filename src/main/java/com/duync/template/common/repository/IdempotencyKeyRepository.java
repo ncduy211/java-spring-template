@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,8 +12,15 @@ import org.springframework.data.repository.query.Param;
 import com.duync.template.common.constant.enums.IdempotencyStatus;
 import com.duync.template.common.entity.IdempotencyKey;
 
+import jakarta.persistence.LockModeType;
+
 public interface IdempotencyKeyRepository extends JpaRepository<IdempotencyKey, Long> {
 
+    // Pessimistic lock để sinh FOR UPDATE cho query
+    // Để tránh case cả 2 request đều trùng key khi cả 2 xuống catch thì cả key dó lại hết hạn
+    // -> Cả 2 đều trả true cho DTO
+    // -> Chạy nghiệp vụ 2 lần
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<IdempotencyKey> findByActorAndHttpMethodAndRequestPathAndIdempotencyKey(
             String actor, String httpMethod, String requestPath, String idempotencyKey);
 
