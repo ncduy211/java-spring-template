@@ -13,6 +13,11 @@ import com.duync.template.common.entity.IdempotencyKey;
 
 public interface IdempotencyKeyRepository extends JpaRepository<IdempotencyKey, Long> {
 
+    // Pessimistic lock để sinh FOR UPDATE cho query
+    // Để tránh case cả 2 request đều trùng key khi cả 2 xuống catch thì cả key dó lại hết hạn
+    // -> Cả 2 đều trả true cho DTO
+    // -> Chạy nghiệp vụ 2 lần
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<IdempotencyKey> findByActorAndHttpMethodAndRequestPathAndIdempotencyKey(
             String actor, String httpMethod, String requestPath, String idempotencyKey);
 
