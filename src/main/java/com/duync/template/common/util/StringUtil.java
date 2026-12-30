@@ -109,6 +109,46 @@ public class StringUtil {
         }
     }
 
+    // Gộp các khoảng trắng ở giữa chuỗi
+    public String collapseSpaces(String s) {
+        if (s == null) {
+            return null;
+        }
+        String cleaned = stripInvisible(s).replaceAll("\\s+", " ");
+        return cleaned.isEmpty() ? null : cleaned;
+    }
+
+    // Viết hoa chữ đầu tiên của chuỗi String
+    public String toUpperCaseFirstString(String s) {
+        s = collapseSpaces(s);
+        if (s == null || s.isEmpty()) {
+            return null;
+        }
+        return s.substring(0, 1).toUpperCase(CommonConst.VI_LOCALE) + s.substring(1);
+    }
+
+    // Viết hoa mỗi chữ cái đầu tiên sau dấu cách
+    public String toUpperCaseFirstChars(String s) {
+        s = collapseSpaces(s);
+        if (s == null || s.isEmpty()) {
+            return null;
+        }
+        s = s.toLowerCase(CommonConst.VI_LOCALE);
+
+        String[] parts = s.split(" ");
+        StringBuilder newString = new StringBuilder();
+        for (String part : parts) {
+            if (!part.isEmpty()) {
+                if (!newString.isEmpty()) {
+                    newString.append(' ');
+                }
+                newString.append(toUpperCaseFirstString(part));
+            }
+        }
+
+        return newString.toString();
+    }
+
     // Kiểm tra các ký tự không nhìn thấy được
     private boolean isInvisible(int cp) {
         return cp <= ' '
