@@ -2,6 +2,7 @@ package com.duync.template.common.constant;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 import lombok.AccessLevel;
@@ -45,4 +46,6 @@ public final class CommonConst {
     // Log Execution
     public static final String LOG_SENSITIVE_MASK = "***";
     public static final List<String> LOG_SENSITIVE_KEYS = List.of("password", "secret", "token", "credential");
+
+    public static final Locale VI_LOCALE = Locale.forLanguageTag("vi-VN");
 }
